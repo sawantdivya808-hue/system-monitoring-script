@@ -9,6 +9,8 @@
 
 # Define monitoring thresholds
 DISK_THRESHOLD=80
+MEMORY_THRESHOLD=80
+CPU_THRESHOLD=80
 
 # Log file location
 LOG_FILE="$HOME/system_monitor.log"
@@ -46,7 +48,7 @@ check_memory() {
 
     echo "Memory Usage: ${MEMORY_USAGE}%"
 
-    if [ "$MEMORY_USAGE" -ge 80 ]; then
+    if [ "$MEMORY_USAGE" -ge "$MEMORY_THRESHOLD" ]; then
         log_message "WARNING: High Memory Usage - ${MEMORY_USAGE}%"
     else
         log_message "Memory usage is normal - ${MEMORY_USAGE}%"
@@ -63,7 +65,7 @@ check_cpu() {
 
     echo "CPU Usage: ${CPU_USAGE}%"
 
-    if [ "$CPU_USAGE" -ge 80 ]; then
+    if [ "$CPU_USAGE" -ge "$CPU_THRESHOLD" ]; then
         log_message "WARNING: High CPU Usage - ${CPU_USAGE}%"
     else
         log_message "CPU usage is normal - ${CPU_USAGE}%"
