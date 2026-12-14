@@ -6,7 +6,7 @@ This project is a Bash-based system monitoring and alerting script developed to 
 
 It helps system administrators monitor disk usage, memory usage, CPU usage, and identify the top memory-consuming processes.
 
-The script displays system health information and generates warning messages when resource usage reaches the defined threshold.
+The script displays system health information and generates warning messages when resource usage reaches the defined threshold. It also stores monitoring results in a log file with date and time.
 
 ## Features
 
@@ -17,6 +17,8 @@ The script displays system health information and generates warning messages whe
 - Display top 5 memory-consuming processes
 - Date and time-based logging
 - Automated system health report
+- Separate logs directory for monitoring records
+- Git ignore configuration to exclude log and temporary files
 
 ## Monitoring Thresholds
 
@@ -39,9 +41,24 @@ The script displays system health information and generates warning messages whe
 ```text
 system-monitoring-script/
 │
+├── logs/
+│   └── .gitkeep
+│
+├── .gitignore
 ├── system_monitor.sh
 └── README.md
 ```
+
+## Logging
+
+The script automatically stores monitoring results in:
+
+`logs/system_monitor.log`
+
+Each log entry includes the date, time, and monitoring result.
+
+Log files are excluded from Git tracking using `.gitignore`.
+
 ## How to Run
 
 ### 1. Clone the Repository
@@ -61,6 +78,7 @@ cd system-monitoring-script
 ```bash
 chmod +x system_monitor.sh
 ```
+
 ### 4. Run the Script
 
 ```bash
@@ -81,23 +99,17 @@ Disk Usage: 75%
 Memory Usage: 5%
 
 ========== CPU MONITORING ==========
-CPU Usage: 24%
+CPU Usage: 19%
 
 ========== TOP 5 MEMORY-CONSUMING PROCESSES ==========
 
 System monitoring completed.
 ```
 
-## Logging
-
-The script stores monitoring messages with timestamps in the following log file:
-
-`~/system_monitor.log`
-
 ## Author
 
 Divya Sawant
 
-## Purpose
+## Project Purpose
 
-This project was developed as part of DevOps practical learning to understand Linux administration, Bash scripting, system monitoring, and Git version control.
+This project was developed as part of DevOps practical learning to understand Linux administration, Bash scripting, system monitoring, logging, and Git version control.

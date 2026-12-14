@@ -13,7 +13,7 @@ MEMORY_THRESHOLD=80
 CPU_THRESHOLD=80
 
 # Log file location
-LOG_FILE="$HOME/system_monitor.log"
+LOG_FILE="$HOME/system-monitoring-script/logs/system_monitor.log"
 
 # Function to display and log messages
 log_message() {
